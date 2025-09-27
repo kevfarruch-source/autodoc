@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Auto Doc – Démarches véhicules</title>
+  <meta name="description" content="Commencez votre démarche de carte grise en ligne : dépôt sécurisé des documents, paiement, suivi.">
+  <!-- Tailwind CSS CDN (gratuit) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style> body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif} </style>
+  <!-- Uploadcare (gratuit): CHOSE À REMPLACER n°3 -> ta clé publique -->
+  <script>window.UPLOADCARE_PUBLIC_KEY = "demopublickey"; /* <-- remplace par ta clé Uploadcare */</script>
+  <script src="https://ucarecdn.com/libs/widget/3.x/uploadcare.full.min.js"></script>
+  <!-- EmailJS (gratuit): CHOSE À REMPLACER n°2 -> tes IDs EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script> (function(){ emailjs.init("YOUR_EMAILJS_PUBLIC_KEY"); /* <-- remplace */ })(); </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Header -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="font-bold text-xl">Auto Doc</div>
+      <nav class="text-sm">
+        <a href="#offres" class="mx-3 hover:underline">Nos démarches</a>
+        <a href="#demarche" class="mx-3 hover:underline">Commencer ma démarche</a>
+        <a href="#contact" class="mx-3 hover:underline">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-white to-gray-50">
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold leading-tight">Démarches d’immatriculation en ligne</h1>
+        <p class="mt-3 text-gray-600">Confiez-nous votre dossier. Dépôt sécurisé des documents, traitement rapide, paiement en ligne.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="#demarche" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg font-semibold">Commencer ma démarche</a>
+          <a href="#offres" class="inline-block bg-white border border-gray-200 hover:border-gray-300 px-5 py-3 rounded-lg font-semibold">Voir les démarches</a>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-gray-200 bg-white p-6">
+        <p class="font-semibold mb-2">Pourquoi Auto Doc ?</p>
+        <ul class="space-y-2 text-gray-700 list-disc pl-5">
+          <li>Accompagnement complet (part réglementaire + dépôt de pièces).</li>
+          <li>Paiement sécurisé Stripe.</li>
+          <li>Suivi par e-mail.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offres -->
+  <section id="offres" class="max-w-6xl mx-auto px-4 py-10">
+    <h2 class="text-2xl font-bold mb-6">Nos démarches</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Chaque carte a un lien Stripe Payment Link: CHOSE À REMPLACER n°1 -->
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-lg">Changement de titulaire</h3>
+        <p class="text-sm text-gray-600 mt-1">Frais de service Auto Doc (HT)</p>
+        <div class="text-2xl font-bold mt-3">29,99 €</div>
+        <a target="_blank" rel="noopener" href="https://buy.stripe.com/LIEN_TITULAIRE"
+           class="mt-4 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold">Payer la prestation</a>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-lg">Changement de domicile</h3>
+        <p class="text-sm text-gray-600 mt-1">Frais de service Auto Doc (HT)</p>
+        <div class="text-2xl font-bold mt-3">20,00 €</div>
+        <a target="_blank" rel="noopener" href="https://buy.stripe.com/LIEN_DOMICILE"
+           class="mt-4 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold">Payer la prestation</a>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-lg">Immatriculation véhicule neuf</h3>
+        <p class="text-sm text-gray-600 mt-1">Frais de service Auto Doc (HT)</p>
+        <div class="text-2xl font-bold mt-3">79,00 €</div>
+        <a target="_blank" rel="noopener" href="https://buy.stripe.com/LIEN_NEUF"
+           class="mt-4 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold">Payer la prestation</a>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-lg">Duplicata</h3>
+        <p class="text-sm text-gray-600 mt-1">Frais de service Auto Doc (HT)</p>
+        <div class="text-2xl font-bold mt-3">50,00 €</div>
+        <a target="_blank" rel="noopener" href="https://buy.stripe.com/LIEN_DUPLICATA"
+           class="mt-4 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold">Payer la prestation</a>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-lg">Déclaration d’achat (pro)</h3>
+        <p class="text-sm text-gray-600 mt-1">Frais de service Auto Doc (HT)</p>
+        <div class="text-2xl font-bold mt-3">25,00 €</div>
+        <a target="_blank" rel="noopener" href="https://buy.stripe.com/LIEN_ACHAT"
+           class="mt-4 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold">Payer la prestation</a>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-lg">Déclaration de cession (pro)</h3>
+        <p class="text-sm text-gray-600 mt-1">Frais de service Auto Doc (HT)</p>
+        <div class="text-2xl font-bold mt-3">25,00 €</div>
+        <a target="_blank" rel="noopener" href="https://buy.stripe.com/LIEN_CESSION"
+           class="mt-4 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg font-semibold">Payer la prestation</a>
+      </div>
+    </div>
+    <p class="text-sm text-gray-600 mt-4">💡 Les montants réglementaires (taxes Y1/Y4/Y5, éco-part etc.) seront ajoutés et confirmés lors du traitement de votre dossier.</p>
+  </section>
+
+  <!-- Commencer ma démarche (avec estimation client-side) -->
+  <section id="demarche" class="bg-white border-t border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Commencer ma démarche</h2>
+        <form id="form-dossier" class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium">Type de demande</label>
+            <select id="demarcheType" class="mt-1 w-full border rounded-lg px-3 py-2">
+              <option value="titulaire">Changement de titulaire</option>
+              <option value="domicile">Changement de domicile</option>
+              <option value="neuf">Immatriculation véhicule neuf</option>
+              <option value="duplicata">Duplicata</option>
+              <option value="achat">Déclaration d’achat (pro)</option>
+              <option value="cession">Déclaration de cession (pro)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-medium">Département</label>
+              <input id="departement" type="text" placeholder="75" class="mt-1 w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Puissance (CV)</label>
+              <input id="puissance" type="number" min="0" value="5" class="mt-1 w-full border rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-medium">Indice CO₂ (g/km)</label>
+              <input id="co2" type="number" min="0" value="120" class="mt-1 w-full border rounded-lg px-3 py-2" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Âge (années)</label>
+              <input id="age" type="number" min="0" step="0.1" value="5" class="mt-1 w-full border rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium">Énergie</label>
+            <select id="energie" class="mt-1 w-full border rounded-lg px-3 py-2">
+              <option value="essence">Essence</option>
+              <option value="diesel">Diesel</option>
+              <option value="hybride">Hybride</option>
+              <option value="electrique">Électrique</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium">Téléverser vos documents (PDF/JPG)</label>
+            <input type="hidden" role="uploadcare-uploader" id="uploader" data-multiple data-clearable />
+            <p class="text-xs text-gray-500 mt-1">Formats PDF/JPG/PNG. Vous pourrez ajouter d’autres pièces si nécessaire.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-sm font-medium">Prénom</label>
+              <input id="prenom" type="text" class="mt-1 w-full border rounded-lg px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Nom</label>
+              <input id="nom" type="text" class="mt-1 w-full border rounded-lg px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Email</label>
+              <input id="email" type="email" class="mt-1 w-full border rounded-lg px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium">Téléphone</label>
+              <input id="tel" type="tel" class="mt-1 w-full border rounded-lg px-3 py-2" required />
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <button id="btn-estimer" class="bg-gray-900 hover:bg-black text-white px-4 py-2 rounded-lg">Préparer mon dossier</button>
+            <button id="btn-envoyer" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" disabled>Envoyer ma demande</button>
+          </div>
+          <p class="text-xs text-gray-500">En cliquant, vous acceptez que nous traitions vos informations pour gérer votre demande.</p>
+        </form>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl p-6">
+        <h3 class="font-semibold text-lg mb-3">Coût de dossier estimatif</h3>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span>Part liée au véhicule</span><strong><span id="outY1">0,00</span> €</strong></div>
+          <div class="flex justify-between"><span>Éco-part (si véhicule neuf)</span><strong><span id="outMalus">0,00</span> €</strong></div>
+          <div class="flex justify-between"><span>Frais fixes d’émission</span><strong><span id="outY45">0,00</span> €</strong></div>
+          <div class="border-t my-2"></div>
+          <div class="flex justify-between"><span>Frais de service Auto Doc (HT)</span><strong><span id="outService">0,00</span> €</strong></div>
+          <div class="border-t my-2"></div>
+          <div class="flex justify-between text-base"><span>Total à prévoir</span><strong><span id="outTotal">0,00</span> €</strong></div>
+        </div>
+        <p class="text-xs text-gray-500 mt-3">Montant indicatif. Le total définitif est confirmé lors du traitement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="bg-white border border-gray-200 rounded-2xl p-6">
+      <h2 class="text-2xl font-bold mb-2">Contact</h2>
+      <p class="text-gray-700">Email : <a href="mailto:kevfarruch@gmail.com" class="text-blue-600 hover:underline">kevfarruch@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer class="py-8 text-center text-xs text-gray-500">
+    © <span id="y"></span> Auto Doc. Tous droits réservés.
+  </footer>
+
+  <script>
+    // ---------- Config & calcul (gratuit / côté client) ----------
+    const SERVICE = { titulaire:29.99, domicile:20.00, neuf:79.00, duplicata:50.00, achat:25.00, cession:25.00 };
+    const TARIF_CV_STANDARD = 45.00, REDUCTION_AGE_SEUIL=10, REDUCTION_AGE_FACTEUR=0.5, FRAIS_FIXES=13.76, ECO_SEUIL_CO2=113, ECO_PAR_G=2;
+    const num=v=>isFinite(Number(v))?Number(v):0, fmt=n=>num(n).toFixed(2).replace('.',',');
+
+    function calcPart({demarche,puissance,age,co2}) {
+      let partVeh = Math.max(num(puissance),0)*TARIF_CV_STANDARD;
+      if (num(age)>=REDUCTION_AGE_SEUIL) partVeh*=REDUCTION_AGE_FACTEUR;
+      let eco=0; if (demarche==='neuf'){ const g=Math.floor(num(co2)); eco=g>ECO_SEUIL_CO2?(g-ECO_SEUIL_CO2)*ECO_PAR_G:0;}
+      const fixes=FRAIS_FIXES, total=Number((partVeh+eco+fixes).toFixed(2));
+      return {partVeh:Number(partVeh.toFixed(2)), eco:Number(eco.toFixed(2)), fixes:Number(fixes.toFixed(2)), total};
+    }
+
+    // ---------- UI logic ----------
+    const $=sel=>document.querySelector(sel); const $$=sel=>document.querySelectorAll(sel);
+    const out={y1:$("#outY1"), malus:$("#outMalus"), y45:$("#outY45"), service:$("#outService"), total:$("#outTotal")};
+
+    $("#y").textContent = new Date().getFullYear();
+
+    $("#btn-estimer").addEventListener("click", e=>{
+      e.preventDefault();
+      const demarche=$("#demarcheType").value, puissance=$("#puissance").value, co2=$("#co2").value, age=$("#age").value;
+      const pr=calcPart({demarche,puissance,age,co2});
+      const serv=SERVICE[demarche]||0, grand=Number((pr.total+serv).toFixed(2));
+      out.y1.textContent=fmt(pr.partVeh); out.malus.textContent=fmt(pr.eco); out.y45.textContent=fmt(pr.fixes);
+      out.service.textContent=fmt(serv); out.total.textContent=fmt(grand);
+      $("#btn-envoyer").disabled=false;
+    });
+
+    // ---------- Envoi EmailJS + Uploadcare ----------
+    // CHOSE À REMPLACER n°2 : mets TON service_id et template_id EmailJS
+    const EMAILJS_SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
+    const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
+
+    $("#btn-envoyer").addEventListener("click", async e=>{
+      e.preventDefault();
+      const filesWidget = uploadcare.Widget("#uploader");
+      const files = await filesWidget.value(); // Uploadcare retourne des UUID -> URLs publiques
+      const fileUrls = (files && files.files ? files.files.map(f=>f.cdnUrl) : []).join(", ");
+
+      const payload = {
+        demarche: $("#demarcheType").value,
+        departement: $("#departement").value,
+        puissance: $("#puissance").value,
+        co2: $("#co2").value,
+        age: $("#age").value,
+        energie: $("#energie").value,
+        prenom: $("#prenom").value,
+        nom: $("#nom").value,
+        email: $("#email").value,
+        tel: $("#tel").value,
+        cout_part: $("#outY1").textContent,
+        cout_eco: $("#outMalus").textContent,
+        cout_fixes: $("#outY45").textContent,
+        cout_service: $("#outService").textContent,
+        cout_total: $("#outTotal").textContent,
+        fichiers: fileUrls
+      };
+
+      try{
+        const res = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, payload);
+        alert("Votre demande a bien été transmise. Nous vous contactons très vite.");
+        $("#form-dossier").reset(); $$("#form-dossier select, #form-dossier input").forEach(el=>{ if(el.type!=='hidden'){ el.value=''; }});
+        $("#btn-envoyer").disabled=true; uploadcare.Widget("#uploader").value(null);
+      }catch(err){
+        console.error(err);
+        alert("Impossible d’envoyer la demande pour le moment. Réessayez dans quelques instants.");
+      }
+    });
+
+    // ---------- Stripe Payment Links : rien à coder ----------
+    // CHOSE À REMPLACER n°1 : mets tes URL Stripe dans les href des boutons “Payer la prestation”.
+  </script>
+</body>
+</html>
